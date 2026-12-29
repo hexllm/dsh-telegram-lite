@@ -1,0 +1,22 @@
+# dsh-telegram-lite 组合包层（安装后自动挂载）。
+#
+# - allowedUserIds 必填：只有这些 Telegram 用户 id 能驱动 agent。
+# - 插件配置的合并规则是「整块替换」：想改任何一项，请把下面这段整体抄进
+#   $DSH_HOME/profiles/<profile>/cordis.patch.yml 再改，或直接改这里。
+# - 敏感信息（bot token）不要写在这里：放到 $DSH_HOME/.env
+#     TG_BOT_TOKEN=123456:ABC...
+- insert:
+    - id: telegram-lite
+      name: dsh-telegram-lite
+      config:
+        # 占位 id：安装后改成你自己的 Telegram 数字 id（给 @userinfobot 发消息即可看到；
+        # 也可先随便填，给 bot 发消息它会回一条带你自己 id 的未授权提示）
+        allowedUserIds: [123456789]
+        # 新会话的工作目录；不写 = 启动 dsh 时的当前目录
+        # defaultCwd: /root/projects
+        # TG 侧无法点 Web UI 的审批弹窗，默认给会话套最高权限预设。
+        # 想更保守：改成 workspace-write（工具越权时会停在审批上，需要回 Web UI 点）。
+        permissionPreset: danger-full-access
+        # panelTtlMs: 300000      # /help /status 等面板自动撤回（毫秒，0 关闭）
+        # progressDelayMs: 2500   # 多久没结束才显示进度消息
+        # reactions: true         # 收到消息加 👀

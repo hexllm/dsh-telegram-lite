@@ -1,0 +1,30 @@
+{
+  "name": "dsh-telegram-lite",
+  "version": "0.1.0",
+  "description": "Single-file Telegram Bot API bridge plugin for DeepSeek Harness (DSH)",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "telegram",
+    "bridge",
+    "bot"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:bundle": "node tests/bundle-smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
